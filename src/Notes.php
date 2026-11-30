@@ -1,10 +1,13 @@
 <?php
 namespace App;
 
+// tag() writes properties whose names are supplied by the caller, so they cannot
+// be declared; the class opts in to dynamic properties (deprecated since PHP 8.2).
+#[\AllowDynamicProperties]
 class Notes
 {
-    // Deprecated in PHP 8.4: implicitly nullable parameter type.
-    public function title(string $text = null)
+    // Explicitly nullable parameter (implicit nullability is deprecated in PHP 8.4).
+    public function title(?string $text = null)
     {
         return strtoupper(trim($text === null ? 'untitled' : $text));
     }
@@ -16,9 +19,9 @@ class Notes
         return $this;
     }
 
-    // Deprecated in PHP 8.2: "${var}" string interpolation.
+    // "{$var}" interpolation ("${var}" is deprecated in PHP 8.2).
     public function greet($user)
     {
-        return "Hello ${user}";
+        return "Hello {$user}";
     }
 }
